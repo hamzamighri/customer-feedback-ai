@@ -1,0 +1,51 @@
+feedback_id,submitted_at,comment,channel
+FB001,2026-12-14,"The new dashboard is much easier to use, and I found the reports right away.",web
+FB002,2026-12-14,"My parcel arrived three days late and the tracking page never updated.",email
+FB003,2026-12-14,"I was charged twice for the same monthly subscription. Please refund one charge today.",email
+FB004,2026-12-14,"Support agent Maya was patient and solved my login issue in ten minutes.",chat
+FB005,2026-12-14,"The app crashed while I was uploading a large file.",web
+FB006,2026-12-14,"The product feels sturdy and the setup instructions were clear.",survey
+FB007,2026-12-14,"I cannot reset my password because the reset email never arrives.",web
+FB008,2026-12-14,"The delivery box was badly damaged and one glass item is broken.",email
+FB009,2026-12-15,"Could you add an export to Excel? I currently copy the numbers by hand.",survey
+FB010,2026-12-15,"The price increased again and I am not sure the premium plan is worth it.",web
+FB011,2026-12-15,"I think my account has been accessed by someone else. I see orders I did not place.",email
+FB012,2026-12-15,"The help center article answered my question without needing to contact anyone.",web
+FB013,2026-12-15,"Checkout kept rejecting my valid card, so I had to try three times.",web
+FB014,2026-12-15,"The replacement arrived quickly. Thank you for sorting out the first faulty unit.",email
+FB015,2026-12-15,"Your mobile app text is tiny and the buttons are hard to tap.",survey
+FB016,2026-12-15,"I have been waiting two weeks for a response about my missing refund.",email
+FB017,2026-12-16,"The new search filter saves me a lot of time when looking through records.",web
+FB018,2026-12-16,"My food order contained an item that I told you I am severely allergic to. This could have harmed me.",chat
+FB019,2026-12-16,"The courier left my package outside in the rain even though I chose a safe place.",email
+FB020,2026-12-16,"I would like to know whether the annual plan can be paid monthly.",web
+FB021,2026-12-16,"The software has been unavailable all morning and our team cannot process customer requests.",email
+FB022,2026-12-16,"Everything works as expected so far.",survey
+FB023,2026-12-16,"I was billed after cancelling. Please stop future payments and confirm the cancellation.",email
+FB024,2026-12-16,"The onboarding call was useful, but the instructions for adding teammates were confusing.",chat
+FB025,2026-12-17,"I love the weekly digest. It gives me the key updates without extra noise.",web
+FB026,2026-12-17,"The item arrived with a cracked casing and will not power on.",email
+FB027,2026-12-17,"Your agent closed the chat before I could explain the issue.",chat
+FB028,2026-12-17,"Can you support dark mode? The bright screen is uncomfortable at night.",survey
+FB029,2026-12-17,"I cannot access my account and need the invoice for a tax filing due tomorrow.",email
+FB030,2026-12-17,"The delivery was on time and the package was packed carefully.",survey
+FB031,2026-12-17,"There is a confusing extra service fee at checkout that was not obvious on the product page.",web
+FB032,2026-12-18,"The latest update removed a feature I use every day. Please bring it back.",web
+FB033,2026-12-18,"I accidentally shared a document publicly and cannot find a way to revoke the link. It contains private client data.",email
+FB034,2026-12-18,"The chatbot repeated the same answer and did not connect me to a person.",chat
+FB035,2026-12-18,"The battery lasts much longer than my old device. Very happy with it.",survey
+FB036,2026-12-18,"I received the wrong size and the return label link gives an error.",email
+FB037,2026-12-18,"Please explain the difference between the basic and team subscriptions.",web
+FB038,2026-12-18,"I am still being charged for an account I cannot log into, and support has not replied.",email
+FB039,2026-12-18,"The charts load slowly when I select more than six months of data.",web
+FB040,2026-12-18,"Thanks for the quick replacement. The new one works perfectly.",email
+FB041,2026-12-19,"A stranger called claiming to be support and asked for my password. Is this one of your partners?",email
+FB042,2026-12-19,"The delivery estimate changed several times and I missed the intended recipient.",web
+FB043,2026-12-19,"The appointment booking flow was simple and I got a reminder the day before.",web
+FB044,2026-12-19,"I need a copy of my personal data removed from your system. Please confirm when this is done.",email
+FB045,2026-12-19,"The new keyboard shortcut is handy, but I could not find it in the release notes.",survey
+FB046,2026-12-19,"The refund amount is wrong and my rent payment is due tomorrow. Please contact me urgently.",email
+FB047,2026-12-19,"The package is marked delivered but it is nowhere near my front door.",web
+FB048,2026-12-20,"The product is okay. Nothing special, but it does what I need.",survey
+FB049,2026-12-20,"Our team was locked out during a live event and lost access to customer bookings.",email
+FB050,2026-12-20,"I appreciate that support followed up after my issue was fixed.",chat

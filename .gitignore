@@ -1,0 +1,11 @@
+# Keep local credentials and n8n data out of GitHub
+.env
+.env.*
+!.env.example
+n8n-local-data/
+**/n8n-local-data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+credentials.json
+secrets.json
