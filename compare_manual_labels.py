@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare Gemini and keyword-rule predictions with a user's manual labels."""
+"""Compare Gemini and keyword-rule predictions with manually reviewed reference labels."""
 import csv, json, sys
 from pathlib import Path
 
@@ -17,7 +17,7 @@ def main():
     ai_path=Path(sys.argv[3]) if len(sys.argv)>3 else root/"ai_classifications.json"
     with labels_path.open(encoding="utf-8-sig",newline="") as f: labels=list(csv.DictReader(f))
     labels=[x for x in labels if all(x.get("manual_"+k,"").strip() for k in FIELDS)]
-    if not labels: raise SystemExit("No completed manual labels found. Fill topic, sentiment, and urgent for the rows you reviewed.")
+    if not labels: raise SystemExit("No completed reference labels found. Fill topic, sentiment, and urgent for the rows reviewed.")
     keyword,ai=load_json(keyword_path),load_json(ai_path)
     def norm(field,value):
         value=str(value).strip().lower()

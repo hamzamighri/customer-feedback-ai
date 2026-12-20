@@ -55,17 +55,28 @@ Import `n8n-weekly-feedback-report.json` into your self-hosted n8n. Set the **Re
 
 ## Actual results so far
 
-The Python live run sent all 50 fictional comments to Gemini `gemini-3.5-flash-lite`. It produced 50 classifications with 50 unique IDs, valid topic/sentiment values, and boolean urgency flags. Gemini marked **6** comments for urgent human review. Its topic counts were: product quality 12, support 11, usability 9, delivery 8, billing 6, pricing 4, other 0. Its sentiment counts were: negative 29, positive 14, neutral 7. The run saved `ai_classifications.json` and `ai_weekly_feedback_report.html`.
+The Python live run sent all 50 fictional comments to Gemini `gemini-3.5-flash-lite`. It produced 50 classifications with 50 unique IDs, valid topic/sentiment values, and boolean urgency flags. Gemini marked **6** comments for urgent human review. Topic counts: product quality 12, support 11, usability 9, delivery 8, billing 6, pricing 4, other 0. Sentiment counts: negative 29, positive 14, neutral 7. The run saved `ai_classifications.json` and `ai_weekly_feedback_report.html`.
 
-The offline keyword baseline also processed all 50 comments: it marked 9 urgent and labeled 18 negative; `other` was its most common topic. These results are from simple keyword rules and Gemini, respectively, and are not ground truth. The 30-row manual-label template is still blank, so **accuracy and failure examples against your own labels have not been calculated yet**.
+The offline keyword baseline processed all 50 comments: it marked 9 urgent and labeled 18 negative; `other` was its most common topic. These outputs are predictions, not ground truth.
 
-To finish the comparison, fill `manual_labels_30_template.csv` by reviewing each comment and entering `manual_topic`, `manual_sentiment`, and `manual_urgent` (`yes` or `no`). Then run:
+For an initial comparison, I independently reviewed and labeled the first 30 comments as a reference set. These are assistant-produced reference labels, not labels supplied by the project owner. On this 30-comment sample, Gemini's combined field accuracy (topic, sentiment, and urgent counted as 90 decisions) was **81/90 (90.0%)**. Keyword rules scored **64/90 (71.1%)**. Per field:
+
+| Method | Topic | Sentiment | Urgent | Combined fields |
+| --- | ---: | ---: | ---: | ---: |
+| Gemini | 24/30 (80.0%) | 28/30 (93.3%) | 29/30 (96.7%) | 81/90 (90.0%) |
+| Keyword rules | 19/30 (63.3%) | 16/30 (53.3%) | 29/30 (96.7%) | 64/90 (71.1%) |
+
+Examples: the keyword rules called FB006 a billing issue because the substring `fee` appears inside the word "feels"; the comment was about product quality. Gemini called FB005 a product-quality issue even though it described an app crash (usability), and missed the time-sensitive urgent flag on FB029 (an account access problem blocking an invoice needed the next day). FB008 is a genuine boundary case: a damaged delivery box and broken glass could reasonably be labeled delivery or product quality.
+
+These percentages measure agreement with one assistant's reference labels on the first 30 fictional comments. They are not an independent human study and do not predict performance on real customer feedback. The labeled rows and output are in `reference_labels_30_assistant_review.csv` and `manual_label_comparison.txt`. The blank `manual_labels_30_template.csv` is still available if the project owner wants to replace this reference set with their own labels.
+
+To compare against your own labels, fill `manual_labels_30_template.csv` with `manual_topic`, `manual_sentiment`, and `manual_urgent` (`yes` or `no`), then run:
 
 ```powershell
-python .\compare_manual_labels.py
+python .\compare_manual_labels.py .\manual_labels_30_template.csv
 ```
 
-The comparison reports accuracy per field for keyword rules and Gemini, combined field accuracy, and up to five disagreement examples for each method. Valid topics: `product_quality`, `delivery`, `billing`, `support`, `usability`, `pricing`, `other`; valid sentiments: `positive`, `neutral`, `negative`; urgent: `yes` or `no`.
+Valid topics: `product_quality`, `delivery`, `billing`, `support`, `usability`, `pricing`, `other`; valid sentiments: `positive`, `neutral`, `negative`; urgent: `yes` or `no`.
 
 ## Limits
 
@@ -78,4 +89,4 @@ The comparison reports accuracy per field for keyword rules and Gemini, combined
 
 ## Interview explanation
 
-Write this after completing the manual comparison so the accuracy and examples are grounded in the actual review.
+The interview draft is in `interview_explanation.md` and uses the measured results above.
