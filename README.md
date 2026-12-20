@@ -51,7 +51,7 @@ The key is only needed in the local process environment for live calls. The scri
 
 ## Run with n8n
 
-Import `n8n-weekly-feedback-report.json` into your self-hosted n8n. Set the **Read feedback CSV** node to a CSV path available on the computer running n8n. The Gemini HTTP Request node reads `$env.GEMINI_API_KEY` and sends it as the `x-goog-api-key` header; the workflow JSON contains no key. If n8n blocks environment access, configure `N8N_BLOCK_ENV_ACCESS_IN_NODE=false` for the n8n process and restart it. Test by executing nodes through **Format email report**. The email node still needs a private SMTP credential and is not required to save the report. Keep the workflow inactive until you have checked its settings and email destination. The Gemini path has not yet been run in n8n.
+Import `n8n-weekly-feedback-report.json` into your self-hosted n8n. The included demo downloads the fictional CSV from the public GitHub repository, then parses it. Do not place real customer data in a public repository. For real use, replace **Download sample feedback CSV** with an approved private source such as Google Sheets or an authenticated internal endpoint. The Gemini HTTP Request node reads `$env.GEMINI_API_KEY` and sends it as the `x-goog-api-key` header; the workflow JSON contains no key. If n8n blocks environment access, configure `N8N_BLOCK_ENV_ACCESS_IN_NODE=false` for the n8n process and restart it. I tested the workflow through **Format email report** using the public fictional sample. The download and CSV parsing steps succeeded with 50 comments, Gemini returned a classification response, and the formatter produced a report for 50 comments with 9 urgent flags. The report is visible in the n8n execution result; this n8n run was not saved as a separate local output file. I did not execute the email node. It still needs a private SMTP credential and a verified destination before use. The workflow is saved and inactive.
 
 ## Actual results so far
 
@@ -84,7 +84,7 @@ Valid topics: `product_quality`, `delivery`, `billing`, `support`, `usability`, 
 - Gemini output can be wrong, inconsistent, or miss context. Urgency is a review hint, not an emergency detector. Check urgent and ordinary examples.
 - Keyword rules are intentionally simple and can miss meaning, sarcasm, and words outside their lists.
 - A 30-comment hand-labeled sample is small and subjective. Accuracy describes only those reviewed examples and is not proof of performance on future customers.
-- API quota, model access, n8n version, file permissions, and workflow environment settings can vary. Email delivery is not tested or configured.
+- API quota, model access, n8n version and workflow environment settings can vary. The n8n report-formatting step was tested, but email delivery was not tested or configured.
 - This prototype does not deduplicate records, persist historical trends, or alert an on-call team in real time.
 
 ## Interview explanation

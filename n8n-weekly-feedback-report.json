@@ -26,14 +26,21 @@
     },
     {
       "parameters": {
-        "operation": "read",
-        "fileSelector": "C:\\\\path\\\\to\\\\customer_feedback_sample.csv",
-        "options": {}
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/Hamza-7050/customer-feedback-ai/main/customer_feedback_sample.csv",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
       },
       "id": "b59738ea-a7fb-4dab-9189-01bd89663a92",
-      "name": "Read feedback CSV",
-      "type": "n8n-nodes-base.readWriteFile",
-      "typeVersion": 1,
+      "name": "Download sample feedback CSV",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         -540,
         200
@@ -139,14 +146,14 @@
       "main": [
         [
           {
-            "node": "Read feedback CSV",
+            "node": "Download sample feedback CSV",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Read feedback CSV": {
+    "Download sample feedback CSV": {
       "main": [
         [
           {
@@ -211,4 +218,4 @@
     "templateCredsSetupCompleted": false
   },
   "tags": []
-}\n
+}
