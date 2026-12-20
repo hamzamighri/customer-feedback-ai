@@ -14,6 +14,8 @@ Teams receive feedback in several places. Sorting every comment manually takes t
 - `compare_manual_labels.py` - compares predictions with your completed manual labels.
 - `n8n-weekly-feedback-report.json` - local n8n workflow configured for Gemini.
 - `classification-prompt.md` - classification prompt and safety rules.
+- `ai_classifications.json` and `ai_weekly_feedback_report.html` - saved Gemini run output for the fictional sample.
+- `keyword_classifications.json` - saved keyword-rule baseline output.
 - `weekly_feedback_report_dry_run.html` - saved offline demo report.
 
 ## How it works
@@ -27,8 +29,8 @@ Teams receive feedback in several places. Sorting every comment manually takes t
 
 - Python 3.10+ with built-in libraries only.
 - n8n self-hosted for the visual weekly workflow.
-- Gemini API model `gemini-3.5-flash-lite`. Google currently lists a free tier for this model, but eligibility, quotas, and availability can vary by account and may change. Free-tier terms can allow Google to use submitted content to improve its products, so this demo uses fictional comments only. See [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
-- Create a key in [Google AI Studio](https://aistudio.google.com/apikey). Keep it on your computer as `GEMINI_API_KEY`; never commit it, add it to the workflow JSON, or share a screenshot showing it.
+- Gemini API model `gemini-3.5-flash-lite`. The AI Studio project showed **Free tier** when the key was created. Eligibility, quotas, and availability may vary or change. Free-tier terms can allow Google to use submitted content to improve its products, so this demo uses fictional comments only. See [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
+- The key is held locally as the `GEMINI_API_KEY` environment variable; no key is included in this repository.
 
 ## Run with Python
 
@@ -49,19 +51,21 @@ The key is only needed in the local process environment for live calls. The scri
 
 ## Run with n8n
 
-Import `n8n-weekly-feedback-report.json` into your self-hosted n8n. Set the **Read feedback CSV** node to a CSV path available on the computer running n8n. The Gemini HTTP Request node reads `$env.GEMINI_API_KEY` and sends it as the `x-goog-api-key` header; the workflow JSON contains no key. If n8n blocks environment access, configure `N8N_BLOCK_ENV_ACCESS_IN_NODE=false` for the n8n process and restart it. Test by executing nodes through **Format email report**. The email node still needs a private SMTP credential and is not required to save the report. Keep the workflow inactive until you have checked its settings and email destination.
+Import `n8n-weekly-feedback-report.json` into your self-hosted n8n. Set the **Read feedback CSV** node to a CSV path available on the computer running n8n. The Gemini HTTP Request node reads `$env.GEMINI_API_KEY` and sends it as the `x-goog-api-key` header; the workflow JSON contains no key. If n8n blocks environment access, configure `N8N_BLOCK_ENV_ACCESS_IN_NODE=false` for the n8n process and restart it. Test by executing nodes through **Format email report**. The email node still needs a private SMTP credential and is not required to save the report. Keep the workflow inactive until you have checked its settings and email destination. The Gemini path has not yet been run in n8n.
 
-## Current evidence and results
+## Actual results so far
 
-The offline keyword-rule run was completed against all 50 fictional comments. It printed: "Analyzed 50 comments with dry run (offline keyword rules); urgent flags: 9." The generated preview showed 18 comments labeled negative and `other` as the most common topic. These are keyword-rule outputs, not AI results or ground truth. The n8n file reader and **Prepare AI request** node were also executed successfully in the local workflow; a full Gemini request has not yet been run.
+The Python live run sent all 50 fictional comments to Gemini `gemini-3.5-flash-lite`. It produced 50 classifications with 50 unique IDs, valid topic/sentiment values, and boolean urgency flags. Gemini marked **6** comments for urgent human review. Its topic counts were: product quality 12, support 11, usability 9, delivery 8, billing 6, pricing 4, other 0. Its sentiment counts were: negative 29, positive 14, neutral 7. The run saved `ai_classifications.json` and `ai_weekly_feedback_report.html`.
 
-A 30-row manual-label template is provided, but it is intentionally blank so the reference labels can come from the project owner. After filling `manual_topic`, `manual_sentiment`, and `manual_urgent` (yes/no), use this command after both predictions are saved:
+The offline keyword baseline also processed all 50 comments: it marked 9 urgent and labeled 18 negative; `other` was its most common topic. These results are from simple keyword rules and Gemini, respectively, and are not ground truth. The 30-row manual-label template is still blank, so **accuracy and failure examples against your own labels have not been calculated yet**.
+
+To finish the comparison, fill `manual_labels_30_template.csv` by reviewing each comment and entering `manual_topic`, `manual_sentiment`, and `manual_urgent` (`yes` or `no`). Then run:
 
 ```powershell
 python .\compare_manual_labels.py
 ```
 
-The comparison reports per-field accuracy for keyword rules and Gemini, combined field accuracy, and up to five disagreement examples per method. Fill labels only after reviewing each comment. Valid topics: `product_quality`, `delivery`, `billing`, `support`, `usability`, `pricing`, `other`; valid sentiments: `positive`, `neutral`, `negative`; urgent: `yes` or `no`.
+The comparison reports accuracy per field for keyword rules and Gemini, combined field accuracy, and up to five disagreement examples for each method. Valid topics: `product_quality`, `delivery`, `billing`, `support`, `usability`, `pricing`, `other`; valid sentiments: `positive`, `neutral`, `negative`; urgent: `yes` or `no`.
 
 ## Limits
 
@@ -74,4 +78,4 @@ The comparison reports per-field accuracy for keyword rules and Gemini, combined
 
 ## Interview explanation
 
-Write this after the live run and manual comparison so the numbers and examples reflect actual results rather than only the offline demo.
+Write this after completing the manual comparison so the accuracy and examples are grounded in the actual review.

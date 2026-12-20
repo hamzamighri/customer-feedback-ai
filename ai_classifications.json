@@ -1,0 +1,355 @@
+{
+  "summary": "This week's 50 feedback entries cover diverse themes including positive usability experiences, delivery issues, billing disputes, and technical problems. Positive feedback highlights intuitive dashboards and helpful support, while negative entries focus on shipping delays, damaged items, pricing concerns, and billing errors. Several urgent safety, security, and major outage issues were identified, including potential allergen contamination, account compromise, public exposure of private client data, phishing/imposter attempts, and a service-wide software outage impacting business operations. Uncertainty remains around certain feature requests and unverified external delivery anomalies.",
+  "classifications": [
+    {
+      "feedback_id": "FB001",
+      "topic": "usability",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB002",
+      "topic": "delivery",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB003",
+      "topic": "billing",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB004",
+      "topic": "support",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB005",
+      "topic": "product_quality",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB006",
+      "topic": "product_quality",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB007",
+      "topic": "support",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB008",
+      "topic": "delivery",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB009",
+      "topic": "usability",
+      "sentiment": "neutral",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB010",
+      "topic": "pricing",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB011",
+      "topic": "support",
+      "sentiment": "negative",
+      "urgent": true,
+      "urgency_reason": "Potential unauthorized account access and security breach."
+    },
+    {
+      "feedback_id": "FB012",
+      "topic": "support",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB013",
+      "topic": "billing",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB014",
+      "topic": "delivery",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB015",
+      "topic": "usability",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB016",
+      "topic": "billing",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB017",
+      "topic": "usability",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB018",
+      "topic": "product_quality",
+      "sentiment": "negative",
+      "urgent": true,
+      "urgency_reason": "Severe allergen cross-contamination posing an immediate health risk."
+    },
+    {
+      "feedback_id": "FB019",
+      "topic": "delivery",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB020",
+      "topic": "pricing",
+      "sentiment": "neutral",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB021",
+      "topic": "product_quality",
+      "sentiment": "negative",
+      "urgent": true,
+      "urgency_reason": "Major software outage preventing operational access."
+    },
+    {
+      "feedback_id": "FB022",
+      "topic": "product_quality",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB023",
+      "topic": "billing",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB024",
+      "topic": "usability",
+      "sentiment": "neutral",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB025",
+      "topic": "product_quality",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB026",
+      "topic": "product_quality",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB027",
+      "topic": "support",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB028",
+      "topic": "usability",
+      "sentiment": "neutral",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB029",
+      "topic": "support",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB030",
+      "topic": "delivery",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB031",
+      "topic": "pricing",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB032",
+      "topic": "product_quality",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB033",
+      "topic": "support",
+      "sentiment": "negative",
+      "urgent": true,
+      "urgency_reason": "Private client data exposed publicly via shared link."
+    },
+    {
+      "feedback_id": "FB034",
+      "topic": "support",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB035",
+      "topic": "product_quality",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB036",
+      "topic": "delivery",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB037",
+      "topic": "pricing",
+      "sentiment": "neutral",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB038",
+      "topic": "billing",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB039",
+      "topic": "usability",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB040",
+      "topic": "product_quality",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB041",
+      "topic": "support",
+      "sentiment": "negative",
+      "urgent": true,
+      "urgency_reason": "Potential security phishing or imposter scam targeting customer credentials."
+    },
+    {
+      "feedback_id": "FB042",
+      "topic": "delivery",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB043",
+      "topic": "usability",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB044",
+      "topic": "support",
+      "sentiment": "neutral",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB045",
+      "topic": "usability",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB046",
+      "topic": "billing",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB047",
+      "topic": "delivery",
+      "sentiment": "negative",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB048",
+      "topic": "product_quality",
+      "sentiment": "neutral",
+      "urgent": false,
+      "urgency_reason": ""
+    },
+    {
+      "feedback_id": "FB049",
+      "topic": "product_quality",
+      "sentiment": "negative",
+      "urgent": true,
+      "urgency_reason": "Major access outage during a live event blocking customer bookings."
+    },
+    {
+      "feedback_id": "FB050",
+      "topic": "support",
+      "sentiment": "positive",
+      "urgent": false,
+      "urgency_reason": ""
+    }
+  ]
+}

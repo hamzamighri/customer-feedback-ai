@@ -10,7 +10,8 @@ def load_json(path):
     return {str(x["feedback_id"]): x for x in data["classifications"]}
 
 def main():
-    root=Path(__file__).resolve().parents[1]
+    script_dir=Path(__file__).resolve().parent
+    root=script_dir if (script_dir/"manual_labels_30_template.csv").exists() else script_dir.parent
     labels_path=Path(sys.argv[1]) if len(sys.argv)>1 else root/"data/manual_labels_30_template.csv"
     keyword_path=Path(sys.argv[2]) if len(sys.argv)>2 else root/"keyword_classifications.json"
     ai_path=Path(sys.argv[3]) if len(sys.argv)>3 else root/"ai_classifications.json"
