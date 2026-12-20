@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Classify a weekly customer-feedback CSV, save a report, and optionally email it.
+"""Classify a weekly customer-feedback CSV with Gemini, save a report, and optionally email it.
 
-Requires Python 3.10+ and an OpenAI API key. No third-party Python packages needed.
-Set OPENAI_API_KEY and (for email) SMTP_HOST, SMTP_PORT, SMTP_USER,
+Requires Python 3.10+ and GEMINI_API_KEY for live classification. No third-party packages needed.
+Set GEMINI_API_KEY and (for email) SMTP_HOST, SMTP_PORT, SMTP_USER,
 SMTP_PASSWORD, EMAIL_FROM, and EMAIL_TO as environment variables.
 """
 
@@ -44,9 +44,9 @@ def read_feedback(path: Path) -> list[dict]:
 
 def classify(feedback: list[dict]) -> dict:
     """Send one batch request and parse the model's JSON response."""
-    api_key = os.environ.get("OPENAI_API_KEY")
+    api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        raise ValueError("Set the OPENAI_API_KEY environment variable first.")
+        raise ValueError("Set the GEMINI_API_KEY environment variable first.")
     user_prompt = (
         "Analyze these feedback rows. Return JSON with exactly these top-level keys: "
         "summary (string), classifications (array of objects with feedback_id, topic, "
@@ -54,19 +54,16 @@ def classify(feedback: list[dict]) -> dict:
         "Include every supplied feedback_id exactly once.\nFEEDBACK_JSON:\n"
         + json.dumps(feedback, ensure_ascii=False)
     )
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     payload = {
-        "model": "gpt-4o-mini",
-        "response_format": {"type": "json_object"},
-        "temperature": 0.1,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt},
-        ],
+        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
     }
     request = urllib.request.Request(
-        "https://api.openai.com/v1/chat/completions",
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
         method="POST",
     )
     try:
@@ -75,7 +72,11 @@ def classify(feedback: list[dict]) -> dict:
     except urllib.error.HTTPError as error:
         details = error.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"AI API error ({error.code}): {details}") from error
-    result = json.loads(api_result["choices"][0]["message"]["content"])
+    try:
+        response_text = api_result["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError, TypeError) as error:
+        raise ValueError("Gemini response did not contain generated text.") from error
+    result = json.loads(response_text)
     if not isinstance(result.get("classifications"), list):
         raise ValueError("AI response did not include a classifications array.")
     return result
@@ -168,12 +169,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="data/customer_feedback_sample.csv", help="Input CSV path")
     parser.add_argument("--output", default="weekly_feedback_report.html", help="HTML report output path")
+    parser.add_argument("--json-output", default=None, help="Optional path for machine-readable classifications JSON")
     parser.add_argument("--no-email", action="store_true", help="Save the report without sending email")
     parser.add_argument("--dry-run", action="store_true", help="Use free offline keyword rules instead of an AI API")
     args = parser.parse_args()
     try:
         feedback = read_feedback(Path(args.input))
         result = classify_dry_run(feedback) if args.dry_run else classify(feedback)
+        if args.json_output:
+            json_path = Path(args.json_output)
+            json_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Saved classifications to {json_path.resolve()}")
         report_html, urgent_count = build_html(result)
         output_path = Path(args.output)
         output_path.write_text(report_html, encoding="utf-8")

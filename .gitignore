@@ -9,3 +9,7 @@ n8n-local-data/
 *.sqlite-wal
 credentials.json
 secrets.json
+ai_classifications.json
+keyword_classifications.json
+ai_weekly_feedback_report.html
+manual_label_comparison.txt
