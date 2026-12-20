@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare Gemini and keyword-rule predictions with manually reviewed reference labels."""
+"""Compare Gemini and keyword-rule predictions with reviewed reference labels."""
 import csv, json, sys
 from pathlib import Path
 
@@ -22,7 +22,7 @@ def main():
     def norm(field,value):
         value=str(value).strip().lower()
         return ("true" if value in ("yes","y","true","1") else "false") if field=="urgent" else value
-    lines=["Manual-label comparison",f"Comments manually labeled: {len(labels)}",""]
+    lines=["Reviewed-reference comparison",f"Comments reviewed: {len(labels)}",""]
     mismatches={"keyword":[],"AI":[]}
     for name,preds in (("keyword",keyword),("AI",ai)):
         lines.append(name+" accuracy:")
@@ -39,12 +39,12 @@ def main():
             wrong=[field for field in FIELDS if norm(field,row["manual_"+field])!=norm(field,preds[fid].get(field,""))]
             if wrong: mismatches[name].append((fid,wrong,preds[fid]))
         lines.append("")
-    lines.append("Examples of differences (manual label vs prediction):")
+    lines.append("Examples of differences (reviewed reference vs prediction):")
     for name in ("keyword","AI"):
         lines.append(name+":")
         if not mismatches[name]: lines.append("  No mismatches on the manually labeled rows.")
         for fid,wrong,pred in mismatches[name][:5]:
-            lines.append("  "+fid+": "+", ".join(f"{field} manual={next(x['manual_'+field] for x in labels if x['feedback_id']==fid)} / predicted={pred.get(field)}" for field in wrong))
+            lines.append("  "+fid+": "+", ".join(f"{field} reference={next(x['manual_'+field] for x in labels if x['feedback_id']==fid)} / predicted={pred.get(field)}" for field in wrong))
     output=root/"manual_label_comparison.txt"
     output.write_text("\n".join(lines)+"\n",encoding="utf-8")
     print(output.read_text(encoding="utf-8"))

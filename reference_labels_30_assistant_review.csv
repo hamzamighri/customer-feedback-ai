@@ -1,31 +1,31 @@
-﻿feedback_id,comment,manual_topic,manual_sentiment,manual_urgent,reviewer
-FB001,"The new dashboard is much easier to use, and I found the reports right away.",usability,positive,no,Assistant independent review
-FB002,My parcel arrived three days late and the tracking page never updated.,delivery,negative,no,Assistant independent review
-FB003,I was charged twice for the same monthly subscription. Please refund one charge today.,billing,negative,no,Assistant independent review
-FB004,Support agent Maya was patient and solved my login issue in ten minutes.,support,positive,no,Assistant independent review
-FB005,The app crashed while I was uploading a large file.,usability,negative,no,Assistant independent review
-FB006,The product feels sturdy and the setup instructions were clear.,product_quality,positive,no,Assistant independent review
-FB007,I cannot reset my password because the reset email never arrives.,support,negative,no,Assistant independent review
-FB008,The delivery box was badly damaged and one glass item is broken.,product_quality,negative,no,Assistant independent review
-FB009,Could you add an export to Excel? I currently copy the numbers by hand.,usability,neutral,no,Assistant independent review
-FB010,The price increased again and I am not sure the premium plan is worth it.,pricing,negative,no,Assistant independent review
-FB011,I think my account has been accessed by someone else. I see orders I did not place.,support,negative,yes,Assistant independent review
-FB012,The help center article answered my question without needing to contact anyone.,support,positive,no,Assistant independent review
-FB013,"Checkout kept rejecting my valid card, so I had to try three times.",billing,negative,no,Assistant independent review
-FB014,The replacement arrived quickly. Thank you for sorting out the first faulty unit.,product_quality,positive,no,Assistant independent review
-FB015,Your mobile app text is tiny and the buttons are hard to tap.,usability,negative,no,Assistant independent review
-FB016,I have been waiting two weeks for a response about my missing refund.,billing,negative,no,Assistant independent review
-FB017,The new search filter saves me a lot of time when looking through records.,usability,positive,no,Assistant independent review
-FB018,My food order contained an item that I told you I am severely allergic to. This could have harmed me.,product_quality,negative,yes,Assistant independent review
-FB019,The courier left my package outside in the rain even though I chose a safe place.,delivery,negative,no,Assistant independent review
-FB020,I would like to know whether the annual plan can be paid monthly.,pricing,neutral,no,Assistant independent review
-FB021,The software has been unavailable all morning and our team cannot process customer requests.,support,negative,yes,Assistant independent review
-FB022,Everything works as expected so far.,other,neutral,no,Assistant independent review
-FB023,I was billed after cancelling. Please stop future payments and confirm the cancellation.,billing,negative,no,Assistant independent review
-FB024,"The onboarding call was useful, but the instructions for adding teammates were confusing.",usability,negative,no,Assistant independent review
-FB025,I love the weekly digest. It gives me the key updates without extra noise.,other,positive,no,Assistant independent review
-FB026,The item arrived with a cracked casing and will not power on.,product_quality,negative,no,Assistant independent review
-FB027,Your agent closed the chat before I could explain the issue.,support,negative,no,Assistant independent review
-FB028,Can you support dark mode? The bright screen is uncomfortable at night.,usability,neutral,no,Assistant independent review
-FB029,I cannot access my account and need the invoice for a tax filing due tomorrow.,support,negative,yes,Assistant independent review
-FB030,The delivery was on time and the package was packed carefully.,delivery,positive,no,Assistant independent review
+feedback_id,comment,manual_topic,manual_sentiment,manual_urgent,reviewer
+FB001,"The new dashboard is much easier to use, and I found the reports right away.",usability,positive,no,Assistant review
+FB002,My parcel arrived three days late and the tracking page never updated.,delivery,negative,no,Assistant review
+FB003,I was charged twice for the same monthly subscription. Please refund one charge today.,billing,negative,no,Assistant review
+FB004,Support agent Maya was patient and solved my login issue in ten minutes.,support,positive,no,Assistant review
+FB005,The app crashed while I was uploading a large file.,usability,negative,no,Assistant review
+FB006,The product feels sturdy and the setup instructions were clear.,product_quality,positive,no,Assistant review
+FB007,I cannot reset my password because the reset email never arrives.,support,negative,no,Assistant review
+FB008,The delivery box was badly damaged and one glass item is broken.,product_quality,negative,no,Assistant review
+FB009,Could you add an export to Excel? I currently copy the numbers by hand.,usability,neutral,no,Assistant review
+FB010,The price increased again and I am not sure the premium plan is worth it.,pricing,negative,no,Assistant review
+FB011,I think my account has been accessed by someone else. I see orders I did not place.,support,negative,yes,Assistant review
+FB012,The help center article answered my question without needing to contact anyone.,support,positive,no,Assistant review
+FB013,"Checkout kept rejecting my valid card, so I had to try three times.",billing,negative,no,Assistant review
+FB014,The replacement arrived quickly. Thank you for sorting out the first faulty unit.,product_quality,positive,no,Assistant review
+FB015,Your mobile app text is tiny and the buttons are hard to tap.,usability,negative,no,Assistant review
+FB016,I have been waiting two weeks for a response about my missing refund.,billing,negative,no,Assistant review
+FB017,The new search filter saves me a lot of time when looking through records.,usability,positive,no,Assistant review
+FB018,My food order contained an item that I told you I am severely allergic to. This could have harmed me.,product_quality,negative,yes,Assistant review
+FB019,The courier left my package outside in the rain even though I chose a safe place.,delivery,negative,no,Assistant review
+FB020,I would like to know whether the annual plan can be paid monthly.,pricing,neutral,no,Assistant review
+FB021,The software has been unavailable all morning and our team cannot process customer requests.,support,negative,yes,Assistant review
+FB022,Everything works as expected so far.,other,neutral,no,Assistant review
+FB023,I was billed after cancelling. Please stop future payments and confirm the cancellation.,billing,negative,no,Assistant review
+FB024,"The onboarding call was useful, but the instructions for adding teammates were confusing.",usability,negative,no,Assistant review
+FB025,I love the weekly digest. It gives me the key updates without extra noise.,other,positive,no,Assistant review
+FB026,The item arrived with a cracked casing and will not power on.,product_quality,negative,no,Assistant review
+FB027,Your agent closed the chat before I could explain the issue.,support,negative,no,Assistant review
+FB028,Can you support dark mode? The bright screen is uncomfortable at night.,usability,neutral,no,Assistant review
+FB029,I cannot access my account and need the invoice for a tax filing due tomorrow.,support,negative,yes,Assistant review
+FB030,The delivery was on time and the package was packed carefully.,delivery,positive,no,Assistant review

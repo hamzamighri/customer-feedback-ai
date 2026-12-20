@@ -9,7 +9,8 @@ Teams receive feedback in several places. Sorting every comment manually takes t
 ## Project files
 
 - `customer_feedback_sample.csv` - 50 fictional comments.
-- `manual_labels_30_template.csv` - a blank 30-comment annotation sheet for your own labels.
+- `reference_labels_30_assistant_review.csv` - assistant-reviewed labels for the first 30 fictional comments, used for the current comparison.
+- `manual_labels_30_template.csv` - a blank annotation sheet if you want to replace the assistant review with your own labels.
 - `feedback_report.py` - standard-library Python script for keyword dry-run or live Gemini classification.
 - `compare_manual_labels.py` - compares predictions with your completed manual labels.
 - `n8n-weekly-feedback-report.json` - local n8n workflow configured for Gemini.
@@ -59,7 +60,7 @@ The Python live run sent all 50 fictional comments to Gemini `gemini-3.5-flash-l
 
 The offline keyword baseline processed all 50 comments: it marked 9 urgent and labeled 18 negative; `other` was its most common topic. These outputs are predictions, not ground truth.
 
-For an initial comparison, I independently reviewed and labeled the first 30 comments as a reference set. These are assistant-produced reference labels, not labels supplied by the project owner. On this 30-comment sample, Gemini's combined field accuracy (topic, sentiment, and urgent counted as 90 decisions) was **81/90 (90.0%)**. Keyword rules scored **64/90 (71.1%)**. Per field:
+For an initial comparison, I created an assistant-reviewed reference set for the first 30 comments. These labels were produced by an AI assistant and checked for consistency; they are not labels supplied by the project owner or an independent human evaluation. On this 30-comment sample, Gemini's combined field accuracy (topic, sentiment, and urgent counted as 90 decisions) was **81/90 (90.0%)**. Keyword rules scored **64/90 (71.1%)**. Per field:
 
 | Method | Topic | Sentiment | Urgent | Combined fields |
 | --- | ---: | ---: | ---: | ---: |
@@ -83,7 +84,7 @@ Valid topics: `product_quality`, `delivery`, `billing`, `support`, `usability`, 
 - The sample comments are fictional. Do not send real personal, payment, health, authentication, or confidential information without appropriate approval and protections.
 - Gemini output can be wrong, inconsistent, or miss context. Urgency is a review hint, not an emergency detector. Check urgent and ordinary examples.
 - Keyword rules are intentionally simple and can miss meaning, sarcasm, and words outside their lists.
-- A 30-comment hand-labeled sample is small and subjective. Accuracy describes only those reviewed examples and is not proof of performance on future customers.
+- The 30-comment assistant-reviewed sample is small and subjective. Accuracy describes agreement with this reference set only; it is not an independent human evaluation or proof of performance on future customers.
 - API quota, model access, n8n version and workflow environment settings can vary. The n8n report-formatting step was tested, but email delivery was not tested or configured.
 - This prototype does not deduplicate records, persist historical trends, or alert an on-call team in real time.
 

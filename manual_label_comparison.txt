@@ -1,5 +1,5 @@
-Manual-label comparison
-Comments manually labeled: 30
+Reviewed-reference comparison
+Comments reviewed: 30
 
 keyword accuracy:
   topic: 19/30 (63.3%)
@@ -13,16 +13,16 @@ AI accuracy:
   urgent: 29/30 (96.7%)
   combined field accuracy: 81/90 (90.0%)
 
-Examples of differences (manual label vs prediction):
+Examples of differences (reviewed reference vs prediction):
 keyword:
-  FB001: sentiment manual=positive / predicted=neutral
-  FB004: sentiment manual=positive / predicted=negative
-  FB006: topic manual=product_quality / predicted=billing
-  FB007: topic manual=support / predicted=other, urgent manual=no / predicted=True
-  FB008: topic manual=product_quality / predicted=delivery
+  FB001: sentiment reference=positive / predicted=neutral
+  FB004: sentiment reference=positive / predicted=negative
+  FB006: topic reference=product_quality / predicted=billing
+  FB007: topic reference=support / predicted=other, urgent reference=no / predicted=True
+  FB008: topic reference=product_quality / predicted=delivery
 AI:
-  FB005: topic manual=usability / predicted=product_quality
-  FB008: topic manual=product_quality / predicted=delivery
-  FB014: topic manual=product_quality / predicted=delivery
-  FB021: topic manual=support / predicted=product_quality
-  FB022: topic manual=other / predicted=product_quality, sentiment manual=neutral / predicted=positive
+  FB005: topic reference=usability / predicted=product_quality
+  FB008: topic reference=product_quality / predicted=delivery
+  FB014: topic reference=product_quality / predicted=delivery
+  FB021: topic reference=support / predicted=product_quality
+  FB022: topic reference=other / predicted=product_quality, sentiment reference=neutral / predicted=positive
